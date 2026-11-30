@@ -6,7 +6,6 @@
 # include <vector>
 # include <map>
 # include <list>
-# include <sstream>
 # include <algorithm>
 # include <cstdlib>
 # include <cstring>
@@ -21,5 +20,21 @@
 # include <fcntl.h>
 # include <poll.h>
 # include <unistd.h>
+# include <sstream>
+
+enum CommandType {
+	PRIVMSG,
+	JOIN,
+	TOPIC,
+	NAMES,
+	LIST,
+	INVITE,
+	KICK,
+	NOTICE,
+	AWAY
+};
+
+CommandType stringToCommandType(const std::string& string);
+std::string commandTypeToString(const CommandType& token);
 
 #endif

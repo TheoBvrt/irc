@@ -1,4 +1,5 @@
 #include "Server.hpp"
+#include "Command.hpp"
 
 Server::Server(int serverPort)
 	: _serverPort(serverPort), _clientManager(*this)
@@ -29,6 +30,14 @@ Server& Server::operator=(const Server& other)
 void Server::addCommandToQueue(const int fd, const std::string cmd)
 {
 	this->_commandQueue.push_back(std::make_pair(fd, cmd));
+
+	Client* client = this->_clientManager.getClient(fd);
+	try {
+		Command newCommand = Command(*client, cmd);
+	}
+	catch(const std::exception& e) {
+		std::cerr << e.what() << '\n';
+	}	
 }
 
 int Server::start()
