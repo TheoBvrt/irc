@@ -8,8 +8,6 @@ class Server {
 	private:
 		int _serverPort;
 		std::vector<Command> _commandQueue;
-	
-	
 		ClientManager _clientManager;
 	public:
 		Server(int serverPort);
