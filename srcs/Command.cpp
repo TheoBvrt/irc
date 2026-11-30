@@ -33,12 +33,35 @@ void Command::parseCommand(std::string command)
 {
 	std::istringstream iss(command);
 	std::string word;
+	bool isLastArg = false;
 
 	while (iss >> word)
-		this->_tokens.push_back(word);
+	{
+		if (isLastArg == false)
+		{
+			if (word[0] == ':')
+			{
+				isLastArg = true;
+				word.erase(0, 1);
+			}
+			this->_tokens.push_back(word);
+		}
+		else
+			this->_tokens.back().append(" " + word);
+	}
 
-	if (this->_tokens[0][0] == ':')
-		this->_commandType = stringToCommandType(this->_tokens[1]);
-	else
-		this->_commandType = stringToCommandType(this->_tokens[1]);
+	this->_commandType = stringToCommandType(this->_tokens[0]);
+	this->_tokens.erase(this->_tokens.begin());
+}
+
+const Client& Command::getOwner() {
+	return this->_owner;
+}
+
+void Command::printCommand() const {
+	std::cout << commandTypeToString(this->_commandType) << " ";
+	for (size_t i = 0; i < this->_tokens.size(); i++)
+	{
+		std::cout << this->_tokens[i] << " ";
+	}
 }

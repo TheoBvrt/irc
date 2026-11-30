@@ -29,11 +29,9 @@ Server& Server::operator=(const Server& other)
 
 void Server::addCommandToQueue(const int fd, const std::string cmd)
 {
-	this->_commandQueue.push_back(std::make_pair(fd, cmd));
-
-	Client* client = this->_clientManager.getClient(fd);
 	try {
-		Command newCommand = Command(*client, cmd);
+		Client* client = this->_clientManager.getClient(fd);
+		this->_commandQueue.push_back(Command(*client, cmd));
 	}
 	catch(const std::exception& e) {
 		std::cerr << e.what() << '\n';
@@ -106,9 +104,9 @@ int Server::start()
 
 						this->_clientManager.deleteClient(clientFd);
 
-						for (std::vector<std::pair<int, std::string> >::iterator it = this->_commandQueue.begin(); it != this->_commandQueue.end();)
+						for (std::vector<Command>::iterator it = this->_commandQueue.begin(); it != this->_commandQueue.end();)
 						{
-							if (it->first == clientFd)
+							if (it->getOwner().getFd() == clientFd)
 								it = this->_commandQueue.erase(it);
 							else
 								++it;
@@ -137,7 +135,9 @@ int Server::start()
 		}
 
 		for (size_t i = 0; i < this->_commandQueue.size(); i ++) {
-			std::cout << "client : [" << this->_commandQueue[i].first << "] -> " << this->_commandQueue[i].second << std::endl;
+			std::cout << "client : [" << this->_commandQueue[i].getOwner().getFd() << "] -> ";
+			this->_commandQueue[i].printCommand();
+			std::cout << std::endl;
 		}
 	}
 	close(serverSocket);

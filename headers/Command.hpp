@@ -8,7 +8,7 @@ class Client;
 class Command {
 	private:
 		const Client& _owner;
-		CommandType _commandType;
+		CommandType _commandType; 
 		std::vector<std::string> _tokens;
 
 		void parseCommand(std::string command);
@@ -17,6 +17,9 @@ class Command {
 		~Command();
 		Command(const Command& other);
 		Command& operator=(const Command& other);
+
+		const Client& getOwner();
+		void printCommand() const;
 };
 
 #endif

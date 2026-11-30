@@ -3,10 +3,12 @@
 
 # include "ClientManager.hpp"
 
+class Command;
 class Server {
 	private:
 		int _serverPort;
-		std::vector<std::pair<int, std::string> > _commandQueue;
+		std::vector<Command> _commandQueue;
+	
 	
 		ClientManager _clientManager;
 	public:
