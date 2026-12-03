@@ -37,3 +37,16 @@ void Command::printCommand() const {
 		std::cout << this->_tokens[i] << " ";
 	}
 }
+
+void Command::response(const std::string& resp, int fd) {
+	send(fd, resp.c_str(), resp.size(), 0);
+}
+
+void Command::response(const std::string& resp, std::vector<int> fds) {
+
+}
+
+void Command::response(const std::string& resp, Channel& channel)
+{
+
+}

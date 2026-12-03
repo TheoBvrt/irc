@@ -138,17 +138,4 @@ int Server::start()
 	return 0;
 }
 
-void Server::response(const std::string& resp, int fd) {
-	send(fd, resp.c_str(), resp.size(), 0);
-}
-
-void Server::response(const std::string& resp, std::vector<int> fds) {
-
-}
-
-void Server::response(const std::string& resp, Channel& channel)
-{
-
-}
-
 //   PRIVMSG #help :Hello everyone, I need some assistance.

@@ -20,10 +20,6 @@ class Server {
 		
 		int start();
 		void addCommandsReady();
-
-		void response(const std::string& resp, int fd);
-		void response(const std::string& resp, Channel& channel);
-		void response(const std::string& resp, std::vector<int> fds);
 };
 
 #endif
