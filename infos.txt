@@ -1,0 +1,82 @@
+Commandes irc :
+	- les commandes IRC sont formatée par le client et reçu par le serveur. Elles sont délimitée par \r\n et suivent un format précis :
+	les commandes clients n'ont pas de préfix : [CMD] args :args args
+	Les ":" peuvent soit désigner un prefix avant la commandes, soit du texte libre, si ":" est après CMD, tous les arguments qui suivent la commandes serront considéré comme un seul argument.
+
+	- Le serveur interprète les commandes, et renvoie les réponses appropriées aux clients concernés. Le serveur envoie une commande avec un prefix devant la commande. 
+
+Clients :
+	- Les clients sont identifié sur le serveur principalement par le file descriptor attribué par le socket lors de leur connections. Sur le client, ils sont identifié par leur pseudos.
+
+Channels :
+	- Les channels sont des groupes de clients. Il permet de discuter entre membres.
+	- Si un client envoie /join #channel, il rejoint le channel ou le créer et en devient operateur si il n'existait pas.
+	- Il existe trois role différent OPERATEUR, VOICE et MEMBER, les operateur peuvent modifier les paramètre du CHANNEL avec la commande MODE. 
+	
+	Rejoindre un channel :
+		- Si un client veut rejoindre un channel, le serveur doit verifier les mode actifs, si le channel est publique ou privé. Si il est privé il doit avoir recu une invitation,
+		es que le client à été banni du channel, si le nombre de membre max à été atteint et si il y'a un mdp.
+
+	Permissions :
+		- Il existe 3 permissions, OPERATEUR, VOICE et MEMBRE. Opeateur permet aux utilisateurs de modifier le mode du channel ainsi que de la modéré. Membre est le role par defaut, si le channel est +m, il ne peut pas parler sauf
+		si il est également membre VOICE. 
+
+	MODE :
+		MODES DE VISIBILITE
+		+p : Channel privé (masqué de certaines listes de channels).
+		-p : Désactive le mode privé.
+
+		+s : Channel secret (masqué des listes et recherches de channels).
+		-s : Désactive le mode secret.
+
+		MODES D'ACCES
+		+i : Invitation obligatoire pour rejoindre le channel.
+		-i : Désactive l'invitation obligatoire.
+
+		+k : Définit un mot de passe pour rejoindre le channel.
+		-k : Retire le mot de passe.
+
+		+l : Définit le nombre maximum de membres.
+		-l : Retire la limite de membres.
+
+		+b : Bannit un utilisateur à l'aide d'un masque.
+		-b : Retire un bannissement.
+
+		MODES DE MESSAGERIE
+		+m : Seuls les opérateurs et les membres avec voice peuvent parler.
+		-m : Autorise tous les membres à parler.
+
+		+n : Interdit les messages provenant des utilisateurs extérieurs au channel.
+		-n : Autorise les messages extérieurs (selon les autres restrictions).
+
+		+t : Seuls les opérateurs peuvent modifier le topic.
+		-t : Autorise tous les membres à modifier le topic.
+
+		STATUTS DES MEMBRES
+		+o : Donne le statut opérateur à un membre.
+		-o : Retire le statut opérateur.
+
+		+v : Donne le statut voice à un membre.
+		-v : Retire le statut voice.
+
+
+		EXEMPLES
+
+		MODE #general +i
+		MODE #general -i
+
+		MODE #general +k secret
+		MODE #general -k secret
+
+		MODE #general +l 20
+		MODE #general -l
+
+		MODE #general +o Bob
+		MODE #general -o Bob
+
+		MODE #general +v Bob
+		MODE #general -v Bob
+
+		MODE #general +it
+		MODE #general +kl secret 20
+		MODE #general +b Bob!*@*

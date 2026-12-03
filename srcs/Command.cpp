@@ -4,8 +4,6 @@ Command::Command(const Client& client, std::string command)
 	: _owner(client)
 {
 	this->parseCommand(command);
-
-	std::cout << "new command node : " << commandTypeToString(this->_commandType) << std::endl;
 }
 
 Command::~Command()

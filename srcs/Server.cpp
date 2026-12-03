@@ -32,6 +32,8 @@ void Server::addCommandToQueue(const int fd, const std::string cmd)
 	try {
 		Client* client = this->_clientManager.getClient(fd);
 		this->_commandQueue.push_back(Command(*client, cmd));
+		this->_commandQueue.back().printCommand();
+		std::cout << std::endl;
 	}
 	catch(const std::exception& e) {
 		std::cerr << e.what() << '\n';
@@ -134,11 +136,11 @@ int Server::start()
 			}
 		}
 
-		for (size_t i = 0; i < this->_commandQueue.size(); i ++) {
-			std::cout << "client : [" << this->_commandQueue[i].getOwner().getFd() << "] -> ";
-			this->_commandQueue[i].printCommand();
-			std::cout << std::endl;
-		}
+		// for (size_t i = 0; i < this->_commandQueue.size(); i ++) {
+		// 	std::cout << "client : [" << this->_commandQueue[i].getOwner().getFd() << "] -> ";
+		// 	this->_commandQueue[i].printCommand();
+		// 	std::cout << std::endl;
+		// }
 	}
 	close(serverSocket);
 	return 0;

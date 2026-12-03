@@ -1,5 +1,5 @@
 NAME = ft_irc
-SRCS = main.cpp $(wildcard ./srcs/*.cpp)
+SRCS = main.cpp $(wildcard ./srcs/*.cpp) $(wildcard ./srcs/cmds/*.cpp)
 
 OBJS = ${SRCS:.cpp=.o}
 CC = c++
