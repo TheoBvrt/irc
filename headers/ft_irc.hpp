@@ -22,46 +22,8 @@
 # include <unistd.h>
 # include <sstream>
 
-enum CommandType
-{
-	// Connection / Registration
-	PASS,
-	NICK,
-	USER,
-	QUIT,
-	PING,
-	PONG,
-	PRIVMSG,
-	NOTICE,
-	JOIN,
-	PART,
-	TOPIC,
-	NAMES,
-	LIST,
-	INVITE,
-	KICK,
-	MODE,
-	AWAY,
-	WHO,
-	WHOIS,
-	WHOWAS,
-	MOTD,
-	VERSION,
-	TIME,
-	ADMIN,
-	INFO,
-	OPER,
-	KILL,
-	RESTART,
-	DIE,
-	USERHOST,
-	ISON,
-	ERROR,
 
-	UNKNOWN
-};
-
-CommandType stringToCommandType(const std::string& string);
-std::string commandTypeToString(const CommandType& token);
+// CommandType stringToCommandType(const std::string& string);
+// std::string commandTypeToString(const CommandType& token);
 
 #endif

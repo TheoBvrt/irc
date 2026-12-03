@@ -14,7 +14,6 @@ Server::~Server()
 Server::Server(const Server& other)
 	: _serverPort(other._serverPort), _clientManager(*this)
 {
-	_commandQueue = other._commandQueue;
 }
 
 Server& Server::operator=(const Server& other)
@@ -22,7 +21,6 @@ Server& Server::operator=(const Server& other)
 	if (this != &other)
 	{
 		_serverPort = other._serverPort;
-		_commandQueue = other._commandQueue;
 	}
 	return *this;
 }
@@ -31,8 +29,7 @@ void Server::addCommandToQueue(const int fd, const std::string cmd)
 {
 	try {
 		Client* client = this->_clientManager.getClient(fd);
-		this->_commandQueue.push_back(Command(*client, cmd));
-		this->_commandQueue.back().printCommand();
+		this->_commandManager.addNewCommand(client, cmd);
 		std::cout << std::endl;
 	}
 	catch(const std::exception& e) {
@@ -106,13 +103,13 @@ int Server::start()
 
 						this->_clientManager.deleteClient(clientFd);
 
-						for (std::vector<Command>::iterator it = this->_commandQueue.begin(); it != this->_commandQueue.end();)
-						{
-							if (it->getOwner().getFd() == clientFd)
-								it = this->_commandQueue.erase(it);
-							else
-								++it;
-						}
+						// for (std::vector<Command>::iterator it = this->_commandQueue.begin(); it != this->_commandQueue.end();)
+						// {
+						// 	if (it->getOwner().getFd() == clientFd)
+						// 		it = this->_commandQueue.erase(it);
+						// 	else
+						// 		++it;
+						// }
 
 						close(clientFd);
 						pollfds.erase(pollfds.begin() + i);
@@ -136,11 +133,7 @@ int Server::start()
 			}
 		}
 
-		// for (size_t i = 0; i < this->_commandQueue.size(); i ++) {
-		// 	std::cout << "client : [" << this->_commandQueue[i].getOwner().getFd() << "] -> ";
-		// 	this->_commandQueue[i].printCommand();
-		// 	std::cout << std::endl;
-		// }
+		this->_commandManager.execCommands();
 	}
 	close(serverSocket);
 	return 0;

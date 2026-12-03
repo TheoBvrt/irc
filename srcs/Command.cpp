@@ -1,9 +1,8 @@
 #include "Command.hpp"
 
-Command::Command(const Client& client, std::string command)
-	: _owner(client)
+Command::Command(Client* client, std::string command, std::vector<std::string> tokens)
+	: _owner(client), _command(command), _tokens(tokens)
 {
-	this->parseCommand(command);
 }
 
 Command::~Command()
@@ -12,7 +11,7 @@ Command::~Command()
 
 Command::Command(const Command& other)
 	: _owner(other._owner),
-		_commandType(other._commandType),
+		_command(other._command),
 		_tokens(other._tokens)
 {
 }
@@ -21,43 +20,18 @@ Command& Command::operator=(const Command& other)
 {
 	if (this != &other)
 	{
-		_commandType = other._commandType;
+		_command = other._command;
 		_tokens = other._tokens;
 	}
 	return (*this);
 }
 
-void Command::parseCommand(std::string command)
-{
-	std::istringstream iss(command);
-	std::string word;
-	bool isLastArg = false;
-
-	while (iss >> word)
-	{
-		if (isLastArg == false)
-		{
-			if (word[0] == ':')
-			{
-				isLastArg = true;
-				word.erase(0, 1);
-			}
-			this->_tokens.push_back(word);
-		}
-		else
-			this->_tokens.back().append(" " + word);
-	}
-
-	this->_commandType = stringToCommandType(this->_tokens[0]);
-	this->_tokens.erase(this->_tokens.begin());
-}
-
-const Client& Command::getOwner() {
+Client* Command::getOwner() {
 	return this->_owner;
 }
 
 void Command::printCommand() const {
-	std::cout << commandTypeToString(this->_commandType) << " ";
+	std::cout << this->_command << " ";
 	for (size_t i = 0; i < this->_tokens.size(); i++)
 	{
 		std::cout << this->_tokens[i] << " ";

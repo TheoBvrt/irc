@@ -6,20 +6,21 @@
 class Client;
 
 class Command {
-	private:
-		const Client& _owner;
-		CommandType _commandType; 
+	protected:
+		Client* _owner;
+		std::string _command;
 		std::vector<std::string> _tokens;
 
-		void parseCommand(std::string command);
 	public:
-		Command(const Client& client, std::string command);
-		~Command();
+		Command(Client* client, std::string command,  std::vector<std::string> tokens);
+		virtual ~Command();
 		Command(const Command& other);
 		Command& operator=(const Command& other);
 
-		const Client& getOwner();
+		Client* getOwner();
 		void printCommand() const;
+
+		virtual void execute() = 0;
 };
 
 #endif
