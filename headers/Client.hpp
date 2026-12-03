@@ -16,7 +16,6 @@ class Client {
 		std::string _hostName;
 		std::string _ipAddress;
 
-		bool _isOperator;
 		bool _isInvisible;
 		bool _isRegistered;
 		bool _isAuthentifcated;

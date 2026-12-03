@@ -26,7 +26,6 @@ Client& Client::operator=(const Client& other)
 		_realName = other._realName;
 		_hostName = other._hostName;
 		_ipAddress = other._ipAddress;
-		_isOperator = other._isOperator;
 		_isInvisible = other._isInvisible;
 		_isRegistered = other._isRegistered;
 		_isAuthentifcated = other._isAuthentifcated;

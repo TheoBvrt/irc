@@ -2,13 +2,14 @@
 # define SERVER_HPP
 
 # include "ClientManager.hpp"
+# include "CommandManager.hpp"
 
 class Command;
 class Server {
 	private:
 		int _serverPort;
-		std::vector<Command> _commandQueue;
 		ClientManager _clientManager;
+		CommandManager _commandManager;
 	public:
 		Server(int serverPort);
 		~Server();
