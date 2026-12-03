@@ -1,9 +1,11 @@
 #include "CommandManager.hpp"
 
-CommandManager::CommandManager() {
+CommandManager::CommandManager()
+{
 }
 
-CommandManager::CommandManager(const CommandManager& other) {
+CommandManager::CommandManager(const CommandManager& other)
+{
 	(void)other;
 }
 
@@ -82,6 +84,8 @@ void CommandManager::execCommands()
 	{
 		Command* tmp = this->_commandQueue.front();
 		tmp->execute();
+		tmp->printCommand();
+		std::cout << std::endl;
 		delete(tmp);
 		this->_commandQueue.erase(_commandQueue.begin());
 	}

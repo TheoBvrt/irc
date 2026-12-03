@@ -19,5 +19,5 @@ User::~User() {
 }
 
 void User::execute() {
-	std::cout << "execution : " << this->_command << std::endl;
+	//this->_server.response("proute", this->_owner->getFd());
 }

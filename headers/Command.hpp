@@ -21,6 +21,7 @@ class Command {
 		void printCommand() const;
 
 		virtual void execute() = 0;
+
 };
 
 #endif

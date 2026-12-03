@@ -4,7 +4,9 @@
 # include "ClientManager.hpp"
 # include "CommandManager.hpp"
 
+class Channel;
 class Command;
+
 class Server {
 	private:
 		int _serverPort;
@@ -17,7 +19,11 @@ class Server {
 		Server& operator=(const Server& other);
 		
 		int start();
-		void addCommandToQueue(const int fd, const std::string cmd);
+		void addCommandsReady();
+
+		void response(const std::string& resp, int fd);
+		void response(const std::string& resp, Channel& channel);
+		void response(const std::string& resp, std::vector<int> fds);
 };
 
 #endif

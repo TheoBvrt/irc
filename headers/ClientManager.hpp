@@ -10,9 +10,8 @@ class Server;
 class ClientManager {
 	private:
 		std::vector<Client> _clients;
-		Server& _server;
 	public:
-		ClientManager(Server& server);
+		ClientManager();
 		~ClientManager();
 		ClientManager(const ClientManager& other);
 		ClientManager& operator=(const ClientManager& other);
@@ -23,6 +22,7 @@ class ClientManager {
 		void addClient(const int fd);
 		void deleteClient(const int fd);
 		void deleteClient(const std::string nickName);
+		std::vector<Client*> getAllClients() ;
 		int getClientsSize() const ;
 		
 };

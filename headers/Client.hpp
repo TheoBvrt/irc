@@ -20,6 +20,8 @@ class Client {
 		bool _isRegistered;
 		bool _isAuthentifcated;
 
+		std::vector<std::string> _commandsReady;
+
 	public:
 		Client(const int fd);
 		~Client();
@@ -29,7 +31,8 @@ class Client {
 		int getFd(void) const;
 		std::string getNickName(void) const;
 		
-		void fillBuffer(const char buffer[1024], int bytesReceived, Server& server);
+		void fillBuffer(const char buffer[1024], int bytesReceived);
+		std::vector<std::string> getCommandsReady();
 };
 
 #endif
