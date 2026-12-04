@@ -11,16 +11,11 @@ CommandManager::CommandManager(const CommandManager& other)
 
 CommandManager& CommandManager::operator=(const CommandManager& other) {
 	if (this != &other) {
-		this->_commandQueue = other._commandQueue;
 	}
 	return *this;
 }
 
 CommandManager::~CommandManager() {
-	for (size_t i = 0; i < this->_commandQueue.size(); i++)
-		delete  this->_commandQueue[i];
-
-	 this->_commandQueue.clear();
 }
 
 Command* CommandManager::commandDispatcher(Client* client, std::string command, std::vector<std::string> tokens) {
@@ -42,7 +37,7 @@ Command* CommandManager::commandDispatcher(Client* client, std::string command, 
 }
 
 
-void CommandManager::addNewCommand(Client* client, std::string commandLine)
+void CommandManager::execCommands(Client* client, std::string commandLine, ClientManager& clientManager, ChannelManager& channelManager)
 {
 	std::istringstream iss(commandLine);
 	std::string word;
@@ -74,19 +69,7 @@ void CommandManager::addNewCommand(Client* client, std::string commandLine)
 	if (newCommand == NULL)
 		throw std::invalid_argument("Unknown command (" + command + ")");
 
-	this->_commandQueue.push_back(newCommand);
-}
-
-
-void CommandManager::execCommands()
-{
-	while (this->_commandQueue.size() != 0)
-	{
-		Command* tmp = this->_commandQueue.front();
-		tmp->execute();
-		tmp->printCommand();
-		std::cout << std::endl;
-		delete(tmp);
-		this->_commandQueue.erase(_commandQueue.begin());
-	}
+	newCommand->printCommand();
+	std::cout << std::endl;
+	newCommand->execute(clientManager, channelManager);
 }

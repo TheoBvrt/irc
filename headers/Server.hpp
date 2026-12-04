@@ -3,6 +3,8 @@
 
 # include "ClientManager.hpp"
 # include "CommandManager.hpp"
+# include "ChannelManager.hpp"
+
 
 class Channel;
 class Command;
@@ -12,6 +14,7 @@ class Server {
 		int _serverPort;
 		ClientManager _clientManager;
 		CommandManager _commandManager;
+		ChannelManager _channelManager;
 	public:
 		Server(int serverPort);
 		~Server();
@@ -19,7 +22,7 @@ class Server {
 		Server& operator=(const Server& other);
 		
 		int start();
-		void addCommandsReady();
+		void exec();
 };
 
 #endif

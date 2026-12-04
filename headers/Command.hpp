@@ -2,10 +2,12 @@
 # define COMMAND_HPP
 
 # include "ft_irc.hpp"
+# include "Client.hpp"
 
 class Client;
 class Channel;
-
+class ClientManager;
+class ChannelManager;
 
 class Command {
 	protected:
@@ -18,7 +20,7 @@ class Command {
 		void response(const std::string& resp, std::vector<int> fds);
 
 	public:
-		Command(Client* client, std::string command,  std::vector<std::string> tokens);
+		Command(Client* client, std::string command, std::vector<std::string> tokens);
 		virtual ~Command();
 		Command(const Command& other);
 		Command& operator=(const Command& other);
@@ -26,7 +28,7 @@ class Command {
 		Client* getOwner();
 		void printCommand() const;
 
-		virtual void execute() = 0;
+		virtual void execute(ClientManager& clientManager, ChannelManager& channelManager) = 0;
 
 };
 

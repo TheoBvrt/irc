@@ -25,7 +25,7 @@ Server& Server::operator=(const Server& other)
 	return *this;
 }
 
-void Server::addCommandsReady()
+void Server::exec()
 {
 	std::vector<Client*> clients = this->_clientManager.getAllClients();
 
@@ -33,7 +33,17 @@ void Server::addCommandsReady()
 	{
 		std::vector<std::string> commandsReady = clients[i]->getCommandsReady();
 		for (size_t x = 0; x < commandsReady.size(); x ++)
-			this->_commandManager.addNewCommand(clients[i], commandsReady[x]);
+		{
+			try
+			{
+				this->_commandManager.execCommands(clients[i], commandsReady[x], this->_clientManager, this->_channelManager);
+			}
+			catch(const std::exception& e)
+			{
+				std::cerr << e.what() << '\n';
+			}
+			
+		}
 	}
 }
 
@@ -131,8 +141,7 @@ int Server::start()
 				}
 			}
 		}
-		this->addCommandsReady();
-		this->_commandManager.execCommands();
+		this->exec();
 	}
 	close(serverSocket);
 	return 0;

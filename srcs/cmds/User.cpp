@@ -18,6 +18,6 @@ User& User::operator=(const User& other) {
 User::~User() {
 }
 
-void User::execute() {
-	//this->_server.response("proute", this->_owner->getFd());
+void User::execute(ClientManager& clientManager, ChannelManager& ChannelManager) {
+	//
 }
