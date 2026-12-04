@@ -18,6 +18,6 @@ User& User::operator=(const User& other) {
 User::~User() {
 }
 
-void User::execute() {
-	std::cout << "execution : " << this->_command << std::endl;
+void User::execute(ClientManager& clientManager, ChannelManager& ChannelManager) {
+	//
 }

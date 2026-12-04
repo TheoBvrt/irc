@@ -3,13 +3,18 @@
 
 # include "ClientManager.hpp"
 # include "CommandManager.hpp"
+# include "ChannelManager.hpp"
 
+
+class Channel;
 class Command;
+
 class Server {
 	private:
 		int _serverPort;
 		ClientManager _clientManager;
 		CommandManager _commandManager;
+		ChannelManager _channelManager;
 	public:
 		Server(int serverPort);
 		~Server();
@@ -17,7 +22,7 @@ class Server {
 		Server& operator=(const Server& other);
 		
 		int start();
-		void addCommandToQueue(const int fd, const std::string cmd);
+		void exec();
 };
 
 #endif

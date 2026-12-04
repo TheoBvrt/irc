@@ -2,7 +2,7 @@
 #include "Command.hpp"
 
 Server::Server(int serverPort)
-	: _serverPort(serverPort), _clientManager(*this)
+	: _serverPort(serverPort)
 {
 }
 
@@ -12,7 +12,7 @@ Server::~Server()
 }
 
 Server::Server(const Server& other)
-	: _serverPort(other._serverPort), _clientManager(*this)
+	: _serverPort(other._serverPort)
 {
 }
 
@@ -25,16 +25,26 @@ Server& Server::operator=(const Server& other)
 	return *this;
 }
 
-void Server::addCommandToQueue(const int fd, const std::string cmd)
+void Server::exec()
 {
-	try {
-		Client* client = this->_clientManager.getClient(fd);
-		this->_commandManager.addNewCommand(client, cmd);
-		std::cout << std::endl;
+	std::vector<Client*> clients = this->_clientManager.getAllClients();
+
+	for (size_t i = 0; i < clients.size(); i++)
+	{
+		std::vector<std::string> commandsReady = clients[i]->getCommandsReady();
+		for (size_t x = 0; x < commandsReady.size(); x ++)
+		{
+			try
+			{
+				this->_commandManager.execCommands(clients[i], commandsReady[x], this->_clientManager, this->_channelManager);
+			}
+			catch(const std::exception& e)
+			{
+				std::cerr << e.what() << '\n';
+			}
+			
+		}
 	}
-	catch(const std::exception& e) {
-		std::cerr << e.what() << '\n';
-	}	
 }
 
 int Server::start()
@@ -126,14 +136,12 @@ int Server::start()
 					{
 						buffer[bytesReceived] = '\0';
 						Client* client = this->_clientManager.getClient(clientFd);
-
-						client->fillBuffer(buffer, bytesReceived, *this);
+						client->fillBuffer(buffer, bytesReceived);
 					}
 				}
 			}
 		}
-
-		this->_commandManager.execCommands();
+		this->exec();
 	}
 	close(serverSocket);
 	return 0;

@@ -1,12 +1,11 @@
 #include "ClientManager.hpp"
 
-ClientManager::ClientManager(Server& server)
-	: _server(server)
+ClientManager::ClientManager()
 {
 }
 
 ClientManager::ClientManager(const ClientManager& other)
-	: _server(other._server)
+
 {
 	*this = other;
 }
@@ -83,3 +82,15 @@ Client* ClientManager::getClient(const std::string nickName)
 int ClientManager::getClientsSize() const {
 	return (this->_clients.size());
 }
+
+std::vector<Client*> ClientManager::getAllClients() {
+	std::vector<Client*> tmp;
+
+	for (size_t i = 0; i < this->_clients.size(); ++i)
+	{
+		Client* client = &this->_clients[i];
+		tmp.push_back(client);
+	}
+
+	return (tmp);
+} 
