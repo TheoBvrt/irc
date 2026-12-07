@@ -12,6 +12,7 @@ class Command;
 class Server {
 	private:
 		int _serverPort;
+		std::string _password;
 		ClientManager _clientManager;
 		CommandManager _commandManager;
 		ChannelManager _channelManager;

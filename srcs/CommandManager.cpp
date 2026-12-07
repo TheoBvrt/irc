@@ -21,10 +21,10 @@ CommandManager::~CommandManager() {
 Command* CommandManager::commandDispatcher(Client* client, std::string command, std::vector<std::string> tokens) {
 	if (command == "USER")
 		return (new User(client, command, tokens));
-	// if (str == "PASS")
-	// 	return PASS;
-	// if (str == "NICK")
-	// 	return NICK;
+	if (command == "PASS")
+		return (new Pass(client, command, tokens));
+	if (command == "NICK")
+		return (new Nick(client, command, tokens));
 	// if (str == "USER")
 	// 	return new User(client, command, tokens);
 	// if (str == "QUIT")
