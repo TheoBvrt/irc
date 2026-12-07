@@ -49,12 +49,84 @@ int Client::getFd(void) const {
 	return (this->_fd);
 }
 
-std::string Client::getNickName(void) const {
-	return (this->_nickName);
-}
-
 std::vector<std::string> Client::getCommandsReady() {
 	std::vector<std::string> tmp = this->_commandsReady;
 	this->_commandsReady.clear();
 	return (tmp);
+}
+
+
+const std::string& Client::getBuffer() const {
+	return this->_buffer;
+}
+
+const std::string& Client::getNickName() const {
+	return this->_nickName;
+}
+
+const std::string& Client::getUserName() const {
+	return this->_userName;
+}
+
+const std::string& Client::getRealName() const {
+	return this->_realName;
+}
+
+const std::string& Client::getHostName() const {
+	return this->_hostName;
+}
+
+const std::string& Client::getIpAddress() const {
+	return this->_ipAddress;
+}
+
+bool Client::isInvisible() const {
+	return this->_isInvisible;
+}
+
+bool Client::isRegistered() const {
+	return this->_isRegistered;
+}
+
+bool Client::isAuthentificated() const {
+	return this->_isAuthentifcated;
+}
+
+
+
+
+void Client::setBuffer(const std::string& buffer) {
+	this->_buffer = buffer;
+}
+
+void Client::setNickName(const std::string& nickName) {
+	this->_nickName = nickName;
+}
+
+void Client::setUserName(const std::string& userName) {
+	this->_userName = userName;
+}
+
+void Client::setRealName(const std::string& realName) {
+	this->_realName = realName;
+}
+
+void Client::setHostName(const std::string& hostName) {
+	this->_hostName = hostName;
+}
+
+void Client::setIpAddress(const std::string& ipAddress) {
+	this->_ipAddress = ipAddress;
+}
+
+void Client::setInvisible(bool invisible) {
+	this->_isInvisible = invisible;
+}
+
+void Client::setRegistered(bool registered) {
+	this->_isRegistered = registered;
+}
+
+void Client::setAuthentificated(bool authentificated) {
+	this->_isAuthentifcated = authentificated;
 }
