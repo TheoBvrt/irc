@@ -29,10 +29,31 @@ class Client {
 		Client& operator=(const Client& other);
 
 		int getFd(void) const;
-		std::string getNickName(void) const;
 		
 		void fillBuffer(const char buffer[1024], int bytesReceived);
 		std::vector<std::string> getCommandsReady();
+
+
+		const std::string& getBuffer() const;
+		const std::string& getNickName() const;
+		const std::string& getUserName() const;
+		const std::string& getRealName() const;
+		const std::string& getHostName() const;
+		const std::string& getIpAddress() const;
+
+		bool isInvisible() const;
+		bool isRegistered() const;
+		bool isAuthentificated() const;
+		void setBuffer(const std::string& buffer);
+		void setNickName(const std::string& nickName);
+		void setUserName(const std::string& userName);
+		void setRealName(const std::string& realName);
+		void setHostName(const std::string& hostName);
+		void setIpAddress(const std::string& ipAddress);
+
+		void setInvisible(bool invisible);
+		void setRegistered(bool registered);
+		void setAuthentificated(bool authentificated);
 };
 
 #endif
