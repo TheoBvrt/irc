@@ -4,6 +4,7 @@
 Server::Server(int serverPort)
 	: _serverPort(serverPort)
 {
+	this->_password = "password";
 }
 
 Server::~Server()

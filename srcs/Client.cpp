@@ -4,6 +4,9 @@
 Client::Client(const int fd)
 {
 	this->_fd = fd;
+	this->_isRegistered = false;
+	this->_isAuthentifcated = false;
+	this->_isInvisible = false;
 }
 
 Client::~Client()

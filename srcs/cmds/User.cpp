@@ -19,5 +19,17 @@ User::~User() {
 }
 
 void User::execute(ClientManager& clientManager, ChannelManager& ChannelManager) {
-	//
+	if (!this->_owner->isAuthentificated()) {
+		response(":irc.42lausanne.com 464 chris :Password Incorrect\r\n", this->_owner->getFd());
+		return ;
+	}
+
+	this->_owner->setUserName(this->_tokens[0]);
+	this->_owner->setRealName(this->_tokens.back());
+
+	if (!this->_owner->getNickName().empty())
+	{
+		this->_owner->setRegistered(true);
+		response(":irc.42lausanne.com 001 thbouver :Welcome to irc!\r\n", this->_owner->getFd());
+	}
 }

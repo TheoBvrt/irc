@@ -3,6 +3,8 @@
 
 # include "ft_irc.hpp"
 # include "User.hpp"
+# include "Pass.hpp"
+# include "Nick.hpp"
 
 class Command;
 class Client;
