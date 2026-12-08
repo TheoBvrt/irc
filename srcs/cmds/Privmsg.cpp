@@ -78,11 +78,11 @@ void Privmsg::execute(ClientManager& clientManager, ChannelManager& channelManag
     Client* dest = clientManager.getClient(target);
     if (!dest)
     {
-        response(ERR_NOSUCHNICK(_owner->getNickName(), target),
+        response(ERR_NOSUCHNICK(_owner->getPrefix(), target),
                  _owner->getFd());
         return;
     }
 
-    response(RPL_PRIVMSG(_owner->getNickName(), target, message),
+    response(RPL_PRIVMSG(_owner->getPrefix(), target, message),
              dest->getFd());
 }
