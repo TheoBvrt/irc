@@ -130,3 +130,29 @@ void Client::setRegistered(bool registered) {
 void Client::setAuthentificated(bool authentificated) {
 	this->_isAuthentifcated = authentificated;
 }
+
+const std::vector<std::string>& Client::getChannels() const
+{
+    return _channels;
+}
+
+bool Client::hasChannel(const std::string& name) const
+{
+    return std::find(_channels.begin(), _channels.end(), name)
+           != _channels.end();
+}
+
+void Client::addChannel(const std::string& name)
+{
+    if (!hasChannel(name))
+        _channels.push_back(name);
+}
+
+void Client::removeChannel(const std::string& name)
+{
+    std::vector<std::string>::iterator it =
+        std::find(_channels.begin(), _channels.end(), name);
+
+    if (it != _channels.end())
+        _channels.erase(it);
+}

@@ -3,6 +3,7 @@
 
 # include "ft_irc.hpp"
 # include "Client.hpp"
+# include "Responses.hpp"
 
 class Client;
 class Channel;

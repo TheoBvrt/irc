@@ -14,6 +14,9 @@ class ChannelManager {
 		ChannelManager(const ChannelManager& other);
 		ChannelManager& operator=(const ChannelManager& other);
 
+		Channel* findChannel(const std::string& name) const;
+    	Channel* createChannel(const std::string& name);
+
 		std::vector<Channel*> getChannels();
 };
 

@@ -19,39 +19,51 @@ Join::~Join() {
 }
 
 // syntax: JOIN <channels> [<keys>]
-void Join::execute(ClientManager& clientManager, std::vector<std::string> tokens) 
+void Join::execute(ClientManager& clientManager,
+                   ChannelManager& channelManager,
+                   std::vector<std::string> tokens)
 {
+    (void)clientManager;
+
     if (tokens.empty())
     {
-        response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "JOIN"), _owner->getFd());
+        response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "JOIN"),
+                 _owner->getFd());
         return;
     }
 
-    //std::string name = "JOIN";
-    //std::string pass = tokens.size() > 1 ? tokens[1] : "";
+    const std::string& name = tokens[0];
+    const std::string pass = tokens.size() > 1 ? tokens[1] : "";
 
-    Channel *channel = tokens;
-	if (channel) 
+    Channel* channel = channelManager.findChannel(name);
+
+    if (!channel)
+        channel = channelManager.createChannel(name);
+    
+    if (_owner->hasChannel(name))
+        return;
+
+    const int limit = channel->getUserLimit();
+    if (limit > 0 &&
+        channel->getMemberCount() >= static_cast<std::size_t>(limit))
     {
-		client->reply(ERR_TOOMANYCHANNELS(client->get_nickname(), name));
-		return;
-	}
+        response(ERR_CHANNELISFULL(_owner->getNickName(), name),
+                 _owner->getFd());
+        return;
+    }
 
-    channel = _srv->get_channel(name);
-	if (!channel)
-		channel = _srv->create_channel(name, pass, client);
-
-    if (channel->get_limit() > 0 && channel->get_size() >= channel->get_limit())
+    if (channel->hasPassword() && !channel->checkPassword(pass))
     {
-		client->reply(ERR_CHANNELISFULL(client->get_nickname(), name));
-		return;
-	}
+        response(ERR_BADCHANNELKEY(_owner->getNickName(), name),
+                 _owner->getFd());
+        return;
+    }
 
-    if (channel->get_key() != pass) 
-    {
-		client->reply(ERR_BADCHANNELKEY(client->get_nickname(), name));
-		return;
-	}
+    if (!channel->addMember(_owner->getFd()))
+        return;
 
-	client->join(channel);
+    _owner->addChannel(name);
+
+    response(RPL_JOIN(_owner->getNickName(), name), _owner->getFd());
+
 }

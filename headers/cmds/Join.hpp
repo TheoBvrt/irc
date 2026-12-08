@@ -2,7 +2,9 @@
 # define JOIN_HPP
 
 # include "../Command_AJR.hpp"
-
+# include "../ChannelManager.hpp"
+# include "../Channel.hpp"
+# include "../Responses.hpp"
 
 class ClientManager;
 class ChannelManager;
@@ -16,7 +18,7 @@ class Join : public Command {
 		Join& operator=(const Join& other);
 		virtual ~Join();
 
-		void execute(ClientManager& clientManager, std::vector<std::string> tokens);
+		void execute(ClientManager& clientManager,  ChannelManager& channelManager, std::vector<std::string> tokens);
 };
 
 #endif

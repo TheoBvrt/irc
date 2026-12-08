@@ -20,7 +20,8 @@ class Client {
 		bool _isRegistered;
 		bool _isAuthentifcated;
 
-		std::vector<std::string> _commandsReady;
+		std::vector<std::string> _commandsReady; // on supprime ça ?
+		std::vector<std::string> _channels;
 
 	public:
 		Client(const int fd);
@@ -54,6 +55,11 @@ class Client {
 		void setInvisible(bool invisible);
 		void setRegistered(bool registered);
 		void setAuthentificated(bool authentificated);
+
+		const std::vector<std::string>& getChannels() const;
+		bool hasChannel(const std::string& name) const;
+		void addChannel(const std::string& name);
+		void removeChannel(const std::string& name);
 };
 
 #endif
