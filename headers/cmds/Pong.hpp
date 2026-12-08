@@ -16,7 +16,7 @@ class Pong : public Command {
 		Pong& operator=(const Pong& other);
 		virtual ~Pong();
 
-		void execute(ClientManager& clientManager, std::vector<std::string> tokens);
+		void execute(ClientManager& clientManager,  ChannelManager& channelManager, std::vector<std::string> tokens);
 };
 
 #endif

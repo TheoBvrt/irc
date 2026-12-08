@@ -19,8 +19,9 @@ Ping::~Ping() {
 }
 
 // syntax: PING <server1> [<server2>]
-void Ping::execute(ClientManager& clientManager, std::vector<std::string> tokens) 
+void Ping::execute(ClientManager& clientManager,  ChannelManager& channelManager, std::vector<std::string> tokens) 
 {
+    (void)channelManager;
     if (tokens.empty())
     {
         response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PING"), _owner->getFd());

@@ -19,8 +19,9 @@ Pong::~Pong() {
 }
 
 // syntax: Pong <server1> [<server2>]
-void Pong::execute(ClientManager& clientManager, std::vector<std::string> tokens) 
+void Pong::execute(ClientManager& clientManager,  ChannelManager& channelManager, std::vector<std::string> tokens) 
 {
+    (void)channelManager;
     if (tokens.empty())
     {
         response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PONG"), _owner->getFd());

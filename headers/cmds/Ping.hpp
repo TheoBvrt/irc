@@ -16,7 +16,7 @@ class Ping : public Command {
 		Ping& operator=(const Ping& other);
 		virtual ~Ping();
 
-		void execute(ClientManager& clientManager, std::vector<std::string> tokens);
+		void execute(ClientManager& clientManager,  ChannelManager& channelManager, std::vector<std::string> tokens);
 };
 
 #endif
