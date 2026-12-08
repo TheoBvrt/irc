@@ -37,9 +37,16 @@ class Channel {
 
 		int getUserLimit() const;
 		std::size_t getMemberCount() const;
+		void removeMember(int fd);
+		const std::vector<int>& getMembers() const;
 
 		bool hasMember(int fd) const;
 		bool addMember(int fd);
+
+		bool isOperator(int fd) const;
+		bool addOperator(int fd);
+		void removeOperator(int fd);
+
 };
 
 #endif

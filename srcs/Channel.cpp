@@ -107,3 +107,43 @@ bool Channel::addMember(int fd)
     _member.push_back(fd);
     return true;
 }
+
+bool Channel::isOperator(int fd) const
+{
+    return std::find(_operators.begin(), _operators.end(), fd)
+           != _operators.end();
+}
+
+bool Channel::addOperator(int fd)
+{
+    if (isOperator(fd))
+        return false;
+
+    _operators.push_back(fd);
+    return true;
+}
+
+void Channel::removeOperator(int fd)
+{
+    std::vector<int>::iterator it =
+        std::find(_operators.begin(), _operators.end(), fd);
+
+    if (it != _operators.end())
+        _operators.erase(it);
+}
+
+void Channel::removeMember(int fd)
+{
+    std::vector<int>::iterator it =
+        std::find(_member.begin(), _member.end(), fd);
+
+    if (it != _member.end())
+        _member.erase(it);
+}
+
+const std::vector<int>& Channel::getMembers() const
+{
+    return _member;
+}
+
+
