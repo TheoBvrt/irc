@@ -30,7 +30,7 @@ class Command {
 		Client* getOwner();
 		void printCommand() const;
 
-		virtual void execute(ClientManager& clientManager, std::vector<std::string> tokens) = 0;
+		virtual void execute(ClientManager& clientManager, ChannelManager& channelManager, std::vector<std::string> tokens) = 0;
 
 };
 
