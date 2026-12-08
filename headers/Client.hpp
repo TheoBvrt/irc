@@ -60,6 +60,9 @@ class Client {
 		bool hasChannel(const std::string& name) const;
 		void addChannel(const std::string& name);
 		void removeChannel(const std::string& name);
+
+		std::string getPrefix() const;
+
 };
 
 #endif

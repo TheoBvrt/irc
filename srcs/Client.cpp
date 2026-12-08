@@ -156,3 +156,7 @@ void Client::removeChannel(const std::string& name)
     if (it != _channels.end())
         _channels.erase(it);
 }
+std::string Client::getPrefix() const
+{
+    return _nickName + "!" + _userName + "@" + _hostName;
+}
