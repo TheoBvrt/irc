@@ -1,5 +1,5 @@
-#ifndef USER_HPP
-# define USER_HPP
+#ifndef PING_HPP
+# define PING_HPP
 
 # include "../Command_AJR.hpp"
 
