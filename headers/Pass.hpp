@@ -1,7 +1,7 @@
 #ifndef PASS_HPP
 # define PASS_HPP
 
-# include "Command.hpp"
+# include "Command_AJR.hpp"
 
 class ClientManager;
 class ChannelManager;
@@ -15,7 +15,7 @@ class Pass : public Command {
 		Pass& operator=(const Pass& other);
 		virtual ~Pass();
 
-		void execute(ClientManager& clientManager, ChannelManager& channelManager);
+		void execute(ClientManager& clientManager, ChannelManager& channelManager, std::vector<std::string> tokens);
 };
 
 #endif

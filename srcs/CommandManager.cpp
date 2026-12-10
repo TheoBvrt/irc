@@ -71,5 +71,5 @@ void CommandManager::execCommands(Client* client, std::string commandLine, Clien
 
 	newCommand->printCommand();
 	std::cout << std::endl;
-	newCommand->execute(clientManager, channelManager);
+	newCommand->execute(clientManager, channelManager, tokens);
 }

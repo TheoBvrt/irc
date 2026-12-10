@@ -18,7 +18,7 @@ User& User::operator=(const User& other) {
 User::~User() {
 }
 
-void User::execute(ClientManager& clientManager, ChannelManager& ChannelManager) {
+void User::execute(ClientManager& clientManager, ChannelManager& channelManager, std::vector<std::string> tokens) {
 	if (!this->_owner->isAuthentificated()) {
 		response(":irc.42lausanne.com 464 chris :Password Incorrect\r\n", this->_owner->getFd());
 		return ;

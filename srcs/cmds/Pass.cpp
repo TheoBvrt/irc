@@ -18,7 +18,7 @@ Pass& Pass::operator=(const Pass& other) {
 Pass::~Pass() {
 }
 
-void Pass::execute(ClientManager& clientManager, ChannelManager& ChannelManager) {
+void Pass::execute(ClientManager& clientManager, ChannelManager& channelManager, std::vector<std::string> tokens) {
 	if (this->_tokens.front() != "password") {
 		response(":irc.42Lausanne.ch 464 chris :Password Incorrect\r\n", this->_owner->getFd());
 		return ;

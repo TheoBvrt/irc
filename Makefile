@@ -4,7 +4,7 @@ SRCS = main.cpp $(wildcard ./srcs/*.cpp) $(wildcard ./srcs/cmds/*.cpp)
 OBJS = ${SRCS:.cpp=.o}
 CC = c++
 RM = rm -f
-CFLAGS = -Iheaders -std=c++98
+CFLAGS = -Iheaders -Iheaders/cmds -std=c++98
 
 all : ${NAME}
 
