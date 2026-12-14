@@ -5,6 +5,13 @@
 # include "User.hpp"
 # include "Pass.hpp"
 # include "Nick.hpp"
+# include "Join.hpp"
+# include "Kick.hpp"
+# include "Notice.hpp"
+# include "Part.hpp"
+# include "Ping.hpp"
+# include "Privmsg.hpp"
+# include "Pong.hpp"
 
 class Command;
 class Client;

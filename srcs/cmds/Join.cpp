@@ -64,5 +64,6 @@ void Join::execute(ClientManager& clientManager,
 
 	_owner->addChannel(name);
 
-	response(RPL_JOIN(_owner->getNickName(), name), _owner->getFd());
+	response(RPL_JOIN(_owner->getNickName(), _owner->getUserName() ,name), _owner->getFd());
+	std::cout << RPL_JOIN(_owner->getNickName(), _owner->getUserName() ,name) << std::endl;
 }

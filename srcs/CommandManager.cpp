@@ -25,14 +25,20 @@ Command* CommandManager::commandDispatcher(Client* client, std::string command, 
 		return (new Pass(client, command, tokens));
 	if (command == "NICK")
 		return (new Nick(client, command, tokens));
-	// if (str == "USER")
-	// 	return new User(client, command, tokens);
-	// if (str == "QUIT")
-	// 	return QUIT;
-	// if (str == "PING")
-	// 	return PING;
-	// if (str == "PONG")
-	// 	return PONG;
+	if (command == "JOIN")
+		return (new Join(client, command, tokens));
+	if (command == "KICK")
+		return (new Kick(client, command, tokens));
+	if (command == "NOTICE")
+		return (new Notice(client, command, tokens));
+	if (command == "PART")
+		return (new Part(client, command, tokens));
+	if (command == "PING")
+		return (new Ping(client, command, tokens));
+	if (command == "PONG")
+		return (new Pong(client, command, tokens));
+	if (command == "PRIVMSG")
+		return (new Privmsg(client, command, tokens));
 	return (NULL);
 }
 
