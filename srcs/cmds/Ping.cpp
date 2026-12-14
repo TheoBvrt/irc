@@ -21,12 +21,12 @@ Ping::~Ping() {
 // syntax: PING <server1> [<server2>]
 void Ping::execute(ClientManager& clientManager,  ChannelManager& channelManager, std::vector<std::string> tokens) 
 {
-    (void)channelManager;
-    if (tokens.empty())
-    {
-        response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PING"), _owner->getFd());
-        return;
-    }
+	(void)channelManager;
+	if (tokens.empty())
+	{
+		response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PING"), _owner->getFd());
+		return;
+	}
 
-   response(RPL_PING(_owner->getNickName(), tokens[0]), _owner->getFd());	
+	response(RPL_PING(_owner->getNickName(), tokens[0]), _owner->getFd());	
 }

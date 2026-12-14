@@ -20,50 +20,49 @@ Join::~Join() {
 
 // syntax: JOIN <channels> [<keys>]
 void Join::execute(ClientManager& clientManager,
-                   ChannelManager& channelManager,
-                   std::vector<std::string> tokens)
+		ChannelManager& channelManager,
+		std::vector<std::string> tokens)
 {
-    (void)clientManager;
+	(void)clientManager;
 
-    if (tokens.empty())
-    {
-        response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "JOIN"),
-                 _owner->getFd());
-        return;
-    }
+	if (tokens.empty())
+	{
+		response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "JOIN"),
+				_owner->getFd());
+		return;
+	}
 
-    const std::string& name = tokens[0];
-    const std::string pass = tokens.size() > 1 ? tokens[1] : "";
+	const std::string& name = tokens[0];
+	const std::string pass = tokens.size() > 1 ? tokens[1] : "";
 
-    Channel* channel = channelManager.findChannel(name);
+	Channel* channel = channelManager.findChannel(name);
 
-    if (!channel)
-        channel = channelManager.createChannel(name);
-    
-    if (_owner->hasChannel(name))
-        return;
+	if (!channel)
+		channel = channelManager.createChannel(name);
 
-    const int limit = channel->getUserLimit();
-    if (limit > 0 &&
-        channel->getMemberCount() >= static_cast<std::size_t>(limit))
-    {
-        response(ERR_CHANNELISFULL(_owner->getNickName(), name),
-                 _owner->getFd());
-        return;
-    }
+	if (_owner->hasChannel(name))
+		return;
 
-    if (channel->hasPassword() && !channel->checkPassword(pass))
-    {
-        response(ERR_BADCHANNELKEY(_owner->getNickName(), name),
-                 _owner->getFd());
-        return;
-    }
+	const int limit = channel->getUserLimit();
+	if (limit > 0 &&
+			channel->getMemberCount() >= static_cast<std::size_t>(limit))
+	{
+		response(ERR_CHANNELISFULL(_owner->getNickName(), name),
+				_owner->getFd());
+		return;
+	}
 
-    if (!channel->addMember(_owner->getFd()))
-        return;
+	if (channel->hasPassword() && !channel->checkPassword(pass))
+	{
+		response(ERR_BADCHANNELKEY(_owner->getNickName(), name),
+				_owner->getFd());
+		return;
+	}
 
-    _owner->addChannel(name);
+	if (!channel->addMember(_owner->getFd()))
+		return;
 
-    response(RPL_JOIN(_owner->getNickName(), name), _owner->getFd());
+	_owner->addChannel(name);
 
+	response(RPL_JOIN(_owner->getNickName(), name), _owner->getFd());
 }
