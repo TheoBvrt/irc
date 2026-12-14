@@ -39,7 +39,7 @@
 
 /* Command Responses */
 
-#define RPL_JOIN(source, channel)                       ":" + source + " JOIN :" + channel
+#define RPL_JOIN(source, user, channel)                       ":" + source + "!" + user + "@host JOIN " + channel
 #define RPL_PART(source, channel)                       ":" + source + " PART :" + channel
 #define RPL_PING(source, token)                         ":" + source + " PONG :" + token
 #define RPL_PRIVMSG(source, target, message)            ":" + source + " PRIVMSG " + target + " :" + message
