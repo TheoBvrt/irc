@@ -65,5 +65,7 @@ void Join::execute(ClientManager& clientManager,
 	_owner->addChannel(name);
 
 	response(RPL_JOIN(_owner->getNickName(), _owner->getUserName() ,name), _owner->getFd());
+	response(":server 331 " + _owner->getNickName() + " " + name + " :No topic is set\r\n", _owner->getFd());
+	response(":server 353 " + _owner->getNickName() + " = " + name + " :@" + _owner->getNickName() + "\r\n", _owner->getFd());
 	std::cout << RPL_JOIN(_owner->getNickName(), _owner->getUserName() ,name) << std::endl;
 }
