@@ -1,9 +1,10 @@
 #include "Server.hpp"
-#include "Command.hpp"
+#include "Command_AJR.hpp"
 
 Server::Server(int serverPort)
 	: _serverPort(serverPort)
 {
+	this->_password = "password";
 }
 
 Server::~Server()

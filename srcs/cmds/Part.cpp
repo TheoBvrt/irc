@@ -20,30 +20,29 @@ Part::~Part() {
 
 // syntax: PART <channels> [<message>]
 void Part::execute(ClientManager& clientManager,
-                   ChannelManager& channelManager,
-                   std::vector<std::string> tokens)
+		ChannelManager& channelManager,
+		std::vector<std::string> tokens)
 {
-    (void)clientManager;
+	(void)clientManager;
 
-    if (tokens.empty())
-    {
-        response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PART"),
-                 _owner->getFd());
-        return;
-    }
+	if (tokens.empty())
+	{
+		response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PART"),
+				_owner->getFd());
+		return;
+	}
 
-    const std::string& name = tokens[0];
-    Channel* channel = channelManager.findChannel(name);
+	const std::string& name = tokens[0];
+	Channel* channel = channelManager.findChannel(name);
 
-    if (!channel || !_owner->hasChannel(name))
-    {
-        response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PART"),
-                 _owner->getFd());
-        return;
-    }
+	if (!channel || !_owner->hasChannel(name))
+	{
+		response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PART"),
+				_owner->getFd());
+		return;
+	}
 
-    _owner->removeChannel(name);
+	_owner->removeChannel(name);
 
-    response(RPL_PART(_owner->getNickName(), name), _owner->getFd());
-
+	response(RPL_PART(_owner->getNickName(), name), _owner->getFd());
 }

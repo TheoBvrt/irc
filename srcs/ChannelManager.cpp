@@ -22,13 +22,13 @@ ChannelManager& ChannelManager::operator=(const ChannelManager& other) {
 
 Channel* ChannelManager::findChannel(const std::string& name) const
 {
-    for (std::vector<Channel*>::const_iterator it = _channels.begin();
-         it != _channels.end(); ++it)
-    {
-        if ((*it)->getName() == name)
-            return *it;
+	for (std::vector<Channel*>::const_iterator it = _channels.begin();
+		it != _channels.end(); ++it)
+	{
+		if ((*it)->getName() == name)
+			return *it;
     }
-    return NULL;
+	return NULL;
 }
 
 Channel* ChannelManager::createChannel(const std::string& name)
