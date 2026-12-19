@@ -19,53 +19,83 @@ Join::~Join() {
 }
 
 // syntax: JOIN <channels> [<keys>]
-void Join::execute(ClientManager& clientManager,
-		ChannelManager& channelManager,
-		std::vector<std::string> tokens)
+void Join::execute(ClientManager& clientManager, ChannelManager& channelManager, std::vector<std::string> tokens)
 {
-	(void)clientManager;
+	const std::string nick = _owner->getNickName();
+	const int fd = _owner->getFd();
 
 	if (tokens.empty())
 	{
-		response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "JOIN"),
-				_owner->getFd());
+		response(ERR_NEEDMOREPARAMS(nick, "JOIN"), fd);
 		return;
 	}
 
 	const std::string& name = tokens[0];
 	const std::string pass = tokens.size() > 1 ? tokens[1] : "";
 
-	Channel* channel = channelManager.findChannel(name);
+	// nom de channel valide
+	if (name.size() < 2 || name[0] != '#')
+	{
+		response(ERR_BADCHANMASK(nick, name), fd);
+		return;
+	}
 
-	if (!channel)
-		channel = channelManager.createChannel(name);
-
+	// déjà dans le channel
 	if (_owner->hasChannel(name))
 		return;
+
+	Channel* channel = channelManager.findChannel(name);
+	bool isNew = false;
+
+	if (!channel)
+	{
+		channel = channelManager.createChannel(name);
+		isNew = true;
+	}
 
 	const int limit = channel->getUserLimit();
 	if (limit > 0 &&
 			channel->getMemberCount() >= static_cast<std::size_t>(limit))
 	{
-		response(ERR_CHANNELISFULL(_owner->getNickName(), name),
-				_owner->getFd());
+		response(ERR_CHANNELISFULL(nick, name), fd);
 		return;
 	}
 
 	if (channel->hasPassword() && !channel->checkPassword(pass))
 	{
-		response(ERR_BADCHANNELKEY(_owner->getNickName(), name),
-				_owner->getFd());
+		response(ERR_BADCHANNELKEY(nick, name), fd);
 		return;
 	}
 
-	if (!channel->addMember(_owner->getFd()))
+	if (!channel->addMember(fd))
 		return;
+
+	if (isNew)
+		channel->addOperator(fd);   // le créateur devient opérateur
 
 	_owner->addChannel(name);
 
-	response(RPL_JOIN(_owner->getNickName(), _owner->getUserName() ,name), _owner->getFd());
-	response(":server 331 " + _owner->getNickName() + " " + name + " :No topic is set\r\n", _owner->getFd());
-	response(":server 353 " + _owner->getNickName() + " = " + name + " :@" + _owner->getNickName() + "\r\n", _owner->getFd());
-	std::cout << RPL_JOIN(_owner->getNickName(), _owner->getUserName() ,name) << std::endl;
+	//JOIN diffusé à tous les membres
+	response(RPL_JOIN(_owner->getPrefix(), name), channel->getMembers());
+
+	//topic (pas encore de topic géré)
+	response(RPL_NOTOPIC(nick, name), fd);
+
+	//liste de tous les membres
+	std::string users;
+	const std::vector<int>& members = channel->getMembers();
+	for (std::vector<int>::const_iterator it = members.begin();
+			it != members.end(); ++it)
+	{
+		Client* c = clientManager.getClient(*it);
+		if (!c)
+			continue;
+		if (!users.empty())
+			users += " ";
+		if (channel->isOperator(*it))
+			users += "@";
+		users += c->getNickName();
+	}
+	response(RPL_NAMREPLY(nick, name, users), fd);
+	response(RPL_ENDOFNAMES(nick, name), fd);
 }

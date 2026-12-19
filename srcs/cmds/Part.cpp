@@ -19,30 +19,41 @@ Part::~Part() {
 }
 
 // syntax: PART <channels> [<message>]
-void Part::execute(ClientManager& clientManager,
-		ChannelManager& channelManager,
-		std::vector<std::string> tokens)
+void Part::execute(ClientManager& clientManager, ChannelManager& channelManager, std::vector<std::string> tokens)
 {
 	(void)clientManager;
 
+	const std::string nick = _owner->getNickName();
+	const int fd = _owner->getFd();
+
 	if (tokens.empty())
 	{
-		response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PART"),
-				_owner->getFd());
+		response(ERR_NEEDMOREPARAMS(nick, "PART"), fd);
 		return;
 	}
 
 	const std::string& name = tokens[0];
-	Channel* channel = channelManager.findChannel(name);
+	const std::string reason = tokens.size() > 1 ? tokens[1] : "";
 
-	if (!channel || !_owner->hasChannel(name))
+	Channel* channel = channelManager.findChannel(name);
+	if (!channel)
 	{
-		response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PART"),
-				_owner->getFd());
+		response(ERR_NOSUCHCHANNEL(nick, name), fd);
 		return;
 	}
 
-	_owner->removeChannel(name);
+	if (!_owner->hasChannel(name) || !channel->hasMember(fd))
+	{
+		response(ERR_NOTONCHANNEL(nick, name), fd);
+		return;
+	}
 
-	response(RPL_PART(_owner->getNickName(), name), _owner->getFd());
+	// diffusion à TOUS les membres
+	response(RPL_PART(_owner->getPrefix(), name, reason), channel->getMembers());
+
+	// retrait du channel et du client
+	channel->removeMember(fd);
+	channel->removeOperator(fd);
+	_owner->removeChannel(name);
+	
 }

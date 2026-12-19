@@ -22,24 +22,13 @@ Notice::~Notice() {
 
 void Notice::execute(ClientManager& clientManager, ChannelManager& channelManager, std::vector<std::string> tokens)
 {
+	// ignore en silence
 	if (tokens.size() < 2 || tokens[0].empty() || tokens[1].empty())
 		return;
 
 	const std::string& target = tokens[0];
-
-	std::string message;
-	for (std::size_t i = 1; i < tokens.size(); ++i)
-	{
-		if (!message.empty())
-			message += " ";
-		message += tokens[i];
-	}
-
-	if (!message.empty() && message[0] == ':')
-		message.erase(0, 1);
-
-	if (message.empty())
-		return;
+	const std::string& message = tokens[1];
+	const int fd = _owner->getFd();
 
 	if (target[0] == '#')
 	{
@@ -47,7 +36,7 @@ void Notice::execute(ClientManager& clientManager, ChannelManager& channelManage
 		if (!channel)
 			return;
 
-		if (!channel->hasMember(_owner->getFd()))
+		if (!channel->hasMember(fd))
 			return;
 
 		std::vector<int> recipients;
@@ -56,7 +45,7 @@ void Notice::execute(ClientManager& clientManager, ChannelManager& channelManage
 		for (std::vector<int>::const_iterator it = members.begin();
 				it != members.end(); ++it)
 		{
-			if (*it != _owner->getFd())
+			if (*it != fd)
 				recipients.push_back(*it);
 		}
 

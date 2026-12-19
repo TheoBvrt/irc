@@ -22,32 +22,23 @@ Privmsg::~Privmsg() {
 
 void Privmsg::execute(ClientManager& clientManager, ChannelManager& channelManager, std::vector<std::string> tokens)
 {
-	if (tokens.size() < 2 || tokens[0].empty() || tokens[1].empty())
+	const std::string nick = _owner->getNickName();
+	const int fd = _owner->getFd();
+
+	if (tokens.empty() || tokens[0].empty())
 	{
-		response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PRIVMSG"),
-				_owner->getFd());
+		response(ERR_NORECIPIENT(nick, "PRIVMSG"), fd);
+		return;
+	}
+
+	if (tokens.size() < 2 || tokens[1].empty())
+	{
+		response(ERR_NOTEXTTOSEND(nick), fd);
 		return;
 	}
 
 	const std::string& target = tokens[0];
-
-	std::string message;
-	for (std::size_t i = 1; i < tokens.size(); ++i)
-	{
-		if (!message.empty())
-			message += " ";
-		message += tokens[i];
-	}
-
-	if (!message.empty() && message[0] == ':')
-		message.erase(0, 1);
-
-	if (message.empty())
-	{
-		response(ERR_NEEDMOREPARAMS(_owner->getNickName(), "PRIVMSG"),
-				_owner->getFd());
-		return;
-	}
+	const std::string& message = tokens[1];
 
 	if (target[0] == '#')
 	{
@@ -55,8 +46,14 @@ void Privmsg::execute(ClientManager& clientManager, ChannelManager& channelManag
 
 		if (!channel)
 		{
-			response(ERR_NOSUCHCHANNEL(_owner->getNickName(), target),
-					_owner->getFd());
+			response(ERR_NOSUCHCHANNEL(nick, target), fd);
+			return;
+		}
+
+		// +n : seuls les membres peuvent écrire dans le channel
+		if (!channel->hasMember(fd))
+		{
+			response(ERR_CANNOTSENDTOCHAN(nick, target), fd);
 			return;
 		}
 
@@ -66,11 +63,11 @@ void Privmsg::execute(ClientManager& clientManager, ChannelManager& channelManag
 		for (std::vector<int>::const_iterator it = members.begin();
 				it != members.end(); ++it)
 		{
-			if (*it != _owner->getFd())
+			if (*it != fd)
 				recipients.push_back(*it);
 		}
 
-		response(RPL_PRIVMSG(_owner->getNickName(), target, message),
+		response(RPL_PRIVMSG(_owner->getPrefix(), target, message),
 				recipients);
 		return;
 	}
@@ -78,8 +75,7 @@ void Privmsg::execute(ClientManager& clientManager, ChannelManager& channelManag
 	Client* dest = clientManager.getClient(target);
 	if (!dest)
 	{
-		response(ERR_NOSUCHNICK(_owner->getPrefix(), target),
-				_owner->getFd());
+		response(ERR_NOSUCHNICK(nick, target), fd);
 		return;
 	}
 

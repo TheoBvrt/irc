@@ -13,6 +13,7 @@ class Channel {
 		std::vector<int> _voice;
 		std::vector<int> _member;
 		std::vector<int> _bannedMember;
+		std::vector<int> _invited;
 
 		int _userLimits;
 
@@ -22,33 +23,59 @@ class Channel {
 		bool _m;
 		bool _n;
 		bool _t;
-	
 	public:
 		Channel(const std::string& name);
 		~Channel();
 		Channel(const Channel& other);
 		Channel& operator=(const Channel& other);
 
-    	const std::string& getName() const;
+		// --- nom / topic ---
+		const std::string& getName() const;
 		const std::string& getTopic() const;
+		void setTopic(const std::string& topic);
 
-		bool hasPassword() const;
-		bool checkPassword(const std::string& password) const;
-
-		int getUserLimit() const;
+		// --- membres ---
 		std::size_t getMemberCount() const;
-		void removeMember(int fd);
 		const std::vector<int>& getMembers() const;
-
 		bool hasMember(int fd) const;
 		bool addMember(int fd);
+		void removeMember(int fd);
 
+		// --- operateurs (+o) ---
 		bool isOperator(int fd) const;
 		bool addOperator(int fd);
 		void removeOperator(int fd);
 
+		// --- voice (+v) ---
+		bool isVoice(int fd) const;
+		bool addVoice(int fd);
+		void removeVoice(int fd);
+
+		// --- invitations (+i) ---
+		bool isInvited(int fd) const;
+		void addInvite(int fd);
+		void removeInvite(int fd);
+
+		// --- cle pour entrer (+k) ---
+		bool hasPassword() const;
+		bool checkPassword(const std::string& password) const;
+		const std::string& getPassword() const;
+		void setPassword(const std::string& password);
+		void removePassword();
+
+		// --- limite users (+l) ---
+		int getUserLimit() const;
+		void setUserLimit(int limit);
+
+		// --- drapeaux simples : i t m n p s ---
+		static bool isFlagMode(char mode);
+		bool setFlag(char mode, bool value);     // true si l'etat a change
+		bool isInviteOnly() const;               // +i
+		bool isTopicRestricted() const;          // +t
+		bool isModerated() const;                // +m
+		bool isNoExternal() const;               // +n
+
+		std::string getModeString() const;
 };
 
 #endif
-
-

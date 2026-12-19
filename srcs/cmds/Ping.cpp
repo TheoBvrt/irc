@@ -28,5 +28,5 @@ void Ping::execute(ClientManager& clientManager,  ChannelManager& channelManager
 		return;
 	}
 
-	response(RPL_PING(_owner->getNickName(), tokens[0]), _owner->getFd());	
+	response(RPL_PING(tokens[0]), _owner->getFd());	
 }
